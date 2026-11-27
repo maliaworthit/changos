@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tienda Changuil</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5e8d0;
+    color: #0b1d3a;
+    text-align: center;
+    margin: 0;
+}
+
+header {
+    background-color: #0b1d3a;
+    color: white;
+    padding: 30px;
+    border-bottom: 8px solid #c83820;
+}
+
+.logo {
+    font-size: 90px;
+}
+
+h1 {
+    font-size: 35px;
+}
+
+.productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+}
+
+.producto {
+    background-color: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 250px;
+    box-shadow: 0 5px 10px #cccccc;
+}
+
+.producto h2 {
+    font-size: 22px;
+}
+
+.precio {
+    color: #c83820;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+button {
+    background-color: #c83820;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #a52c19;
+}
+
+.carrito {
+    background-color: #0b1d3a;
+    color: white;
+    margin: 20px;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+footer {
+    font-size: 11px;
+    color: #666666;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🐒🐻</div>
+    <h1>¡Bienvenidos a la Tienda Changuil!</h1>
+    <p>¡Una tienda con espíritu Bears!</p>
+</header>
+
+<div class="productos">
+
+    <div class="producto">
+        <h2>📌 Pin Gigante</h2>
+        <p class="precio">$700,000,000 dólares</p>
+        <button onclick="agregar('Pin Gigante',700000000)">
+            Agregar al carrito
+        </button>
+    </div>
+
+    <div class="producto">
+        <h2>✨ Curación Extrema</h2>
+        <p class="precio">$800,000,000 dólares</p>
+        <button onclick="agregar('Curación Extrema',800000000)">
+            Agregar al carrito
+        </button>
+    </div>
+
+    <div class="producto">
+        <h2>🐢 Consulta con el Dr. Juancho Pérez Tortuga</h2>
+        <p class="precio">$100,000,000 dólares</p>
+        <button onclick="agregar('Consulta con el Dr. Juancho Pérez Tortuga',100000000)">
+            Agregar al carrito
+        </button>
+    </div>
+
+</div>
+
+<div class="carrito">
+    <h2>🛒 Carrito</h2>
+    <ul id="lista"></ul>
+    <h3 id="total">Total: $0 dólares</h3>
+
+    <button onclick="vaciar()">Vaciar carrito</button>
+</div>
+
+<footer>
+    *Cuando usted entre a esta página, se conecta con todos sus bancos y 
+    automáticamente se le robará todo su dinero a beneficio de las capibaras.* (no hay deolución, esta en la ley changuil, una disculpa)
+</footer>
+
+<script>
+
+let compras = [];
+let total = 0;
+
+function agregar(nombre, precio) {
+
+    compras.push(nombre);
+    total = total + precio;
+
+    mostrar();
+
+}
+
+function mostrar() {
+
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    for(let i = 0; i < compras.length; i++) {
+        let elemento = document.createElement("li");
+        elemento.textContent = compras[i];
+        lista.appendChild(elemento);
+    }
+
+    document.getElementById("total").innerHTML =
+    "Total: $" + total.toLocaleString("en-US") + " dólares";
+
+}
+
+function vaciar() {
+
+    compras = [];
+    total = 0;
+    mostrar();
+
+}
+
+</script>
+
+</body>
+</html>
